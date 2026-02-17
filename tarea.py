@@ -1,0 +1,146 @@
+# ==============================
+# Clase Nodo
+# ==============================
+class Nodo:
+    def __init__(self, nombre, apellido, carnet):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.carnet = carnet
+        self.siguiente = None
+        self.anterior = None
+
+
+# ==============================
+# Clase Lista Doblemente Enlazada
+# ==============================
+class ListaDoblementeEnlazada:
+
+    def __init__(self):
+        self.cabeza = None
+
+    # Insertar al principio
+    def insertar_al_principio(self, nombre, apellido, carnet):
+        nuevo = Nodo(nombre, apellido, carnet)
+
+        if self.cabeza is not None:
+            self.cabeza.anterior = nuevo
+            nuevo.siguiente = self.cabeza
+
+        self.cabeza = nuevo
+        print("Nodo insertado al principio.")
+
+    # Insertar al final
+    def insertar_al_final(self, nombre, apellido, carnet):
+        nuevo = Nodo(nombre, apellido, carnet)
+
+        if self.cabeza is None:
+            self.cabeza = nuevo
+            print("Nodo insertado al final.")
+            return
+
+        actual = self.cabeza
+
+        while actual.siguiente:
+            actual = actual.siguiente
+
+        actual.siguiente = nuevo
+        nuevo.anterior = actual
+        print("Nodo insertado al final.")
+
+    # Eliminar por valor (usaremos carnet como identificador)
+    def eliminar_por_valor(self, carnet):
+        actual = self.cabeza
+
+        while actual:
+
+            if actual.carnet == carnet:
+
+                # Caso 1: eliminar cabeza
+                if actual.anterior is None:
+                    self.cabeza = actual.siguiente
+                    if self.cabeza:
+                        self.cabeza.anterior = None
+
+                else:
+                    actual.anterior.siguiente = actual.siguiente
+
+                    if actual.siguiente:
+                        actual.siguiente.anterior = actual.anterior
+
+                print("Nodo eliminado.")
+                return
+
+            actual = actual.siguiente
+
+        print("No se encontró el carnet.")
+
+    # Mostrar lista
+    def mostrar_lista(self):
+
+        if self.cabeza is None:
+            print("None -> None")
+            return
+
+        actual = self.cabeza
+        resultado = "None <- "
+
+        while actual:
+            resultado += f"[{actual.nombre} {actual.apellido} ({actual.carnet})]"
+
+            if actual.siguiente:
+                resultado += " <-> "
+
+            actual = actual.siguiente
+
+        resultado += " -> None"
+
+        print(resultado)
+
+
+# ==============================
+# Menú CLI
+# ==============================
+
+
+def menu():
+    lista = ListaDoblementeEnlazada()
+
+    while True:
+        print("\n===== MENÚ LISTA DOBLEMENTE ENLAZADA =====")
+        print("1. Insertar al principio")
+        print("2. Insertar al final")
+        print("3. Eliminar por carnet")
+        print("4. Mostrar lista")
+        print("5. Salir")
+
+        opcion = input("Seleccione una opción: ")
+
+        if opcion == "1":
+            nombre = input("Nombre: ")
+            apellido = input("Apellido: ")
+            carnet = input("Carnet: ")
+            lista.insertar_al_principio(nombre, apellido, carnet)
+
+        elif opcion == "2":
+            nombre = input("Nombre: ")
+            apellido = input("Apellido: ")
+            carnet = input("Carnet: ")
+            lista.insertar_al_final(nombre, apellido, carnet)
+
+        elif opcion == "3":
+            carnet = input("Carnet a eliminar: ")
+            lista.eliminar_por_valor(carnet)
+
+        elif opcion == "4":
+            lista.mostrar_lista()
+
+        elif opcion == "5":
+            print("Saliendo...")
+            break
+
+        else:
+            print("Opción inválida.")
+
+
+# Ejecutar programa
+menu()
