@@ -1,0 +1,3 @@
+Para ejecutar el programa, es necesario descargar el código fuente en Python. El programa debe ejecutarse utilizando Python versión 3 o superior.
+
+Posteriormente, se debe acceder a la carpeta donde se encuentra el archivo del programa o ejecutarlo desde el entorno de desarrollo Visual Studio. Una vez que el programa esté en ejecución, el usuario deberá ingresar la lista de datos solicitada. Después de ingresar la lista, el sistema generará y mostrará el diagrama correspondiente basado en los datos proporcionados.

@@ -1,0 +1,16 @@
+digraph ListaDoble {
+	rankdir=LR
+	N0 [label="Pedro
+lopez
+321" shape=box]
+	N1 [label="Juan
+Perez
+12345" shape=box]
+	N2 [label="Luis
+Gomez
+142" shape=box]
+	N0 -> N1
+	N1 -> N0
+	N1 -> N2
+	N2 -> N1
+}
